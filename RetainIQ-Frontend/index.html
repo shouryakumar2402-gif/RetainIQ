@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="RetainIQ customer churn and retention analytics dashboard preview.">
+  <title>RetainIQ — Customer Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="RetainIQ home">
+        <span class="brand-mark"><img src="assets/logo.svg" alt=""></span>
+        <span>Retain<span class="brand-accent">IQ</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" id="main-nav">
+        <button class="nav-item active" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Executive Overview</span></button>
+        <button class="nav-item" data-view="churn"><i data-lucide="activity"></i><span>Churn Analysis</span></button>
+        <button class="nav-item" data-view="revenue"><i data-lucide="chart-no-axes-combined"></i><span>Revenue Analytics</span></button>
+        <button class="nav-item" data-view="features"><i data-lucide="blocks"></i><span>Feature Usage</span></button>
+        <button class="nav-item" data-view="support"><i data-lucide="life-buoy"></i><span>Support Analytics</span></button>
+        <button class="nav-item" data-view="customers"><i data-lucide="users-round"></i><span>Customer Directory</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><i data-lucide="settings-2"></i><span>Settings</span></button>
+        <div class="profile-card">
+          <img src="assets/avatar.svg" alt="" class="avatar">
+          <div class="profile-copy"><strong>Alex Morgan</strong><span>Data Analyst</span></div>
+          <button class="icon-button profile-trigger" aria-label="Open profile menu" aria-expanded="false"><i data-lucide="chevron-down"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="breadcrumb-current">Executive Overview</strong></div>
+        <div class="top-actions">
+          <label class="global-search"><i data-lucide="search"></i><input id="global-search" type="search" placeholder="Search customers…" aria-label="Search customers"><kbd>⌘ K</kbd></label>
+          <label class="date-select"><i data-lucide="calendar-days"></i><select id="date-range" aria-label="Date range"><option value="all">All time</option><option value="12m">Last 12 months</option><option value="90d">Last 90 days</option><option value="30d">Last 30 days</option></select></label>
+          <div class="menu-wrap">
+            <button class="icon-button notification-button" id="notification-button" aria-label="Notifications" aria-expanded="false"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+            <div class="popover notification-popover" id="notification-menu" hidden>
+              <strong>Notifications</strong><p class="popover-note">You’re all caught up.</p>
+            </div>
+          </div>
+          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle light theme"><i data-lucide="sun-moon"></i></button>
+          <button class="top-avatar" aria-label="Open profile"><img src="assets/avatar.svg" alt=""></button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-heading" id="overview">
+          <div>
+            <div class="eyebrow"><span class="live-dot"></span> CUSTOMER INTELLIGENCE <span class="heading-divider">/</span> DEMO DATA</div>
+            <h1 id="page-title">Executive overview</h1>
+            <p class="page-subtitle">A clear view of retention, recurring revenue, and customer experience.</p>
+          </div>
+          <div class="heading-actions">
+            <span class="demo-badge"><i data-lucide="flask-conical"></i> Sample data</span>
+            <button class="button button-secondary" id="export-summary"><i data-lucide="download"></i> Export report</button>
+            <button class="button button-primary" id="refresh-button"><i data-lucide="refresh-cw"></i> Refresh</button>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Key performance indicators" id="kpi-grid"></section>
+
+        <section class="chart-grid primary-charts" aria-label="Customer trends">
+          <article class="panel panel-large">
+            <div class="panel-heading"><div><h2>Customer churn trend</h2><p>Monthly accounts marked churned</p></div><button class="icon-button quiet-button" aria-label="Chart options"><i data-lucide="ellipsis"></i></button></div>
+            <div class="chart-area"><canvas id="churn-chart" aria-label="Monthly customer churn chart"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Customer status</h2><p>Account distribution</p></div><button class="icon-button quiet-button" aria-label="Chart options"><i data-lucide="ellipsis"></i></button></div>
+            <div class="donut-wrap"><div class="chart-area donut-area"><canvas id="distribution-chart" aria-label="Active and churned customer distribution"></canvas></div><div class="donut-center" id="donut-total"></div></div>
+            <div class="chart-legend"><span><i class="legend-dot green"></i>Active</span><strong id="active-legend">—</strong><span><i class="legend-dot red"></i>Churned</span><strong id="churn-legend">—</strong></div>
+          </article>
+        </section>
+
+        <section class="chart-grid" aria-label="Retention and revenue trends">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Customer retention</h2><p>Observed retention by signup cohort</p></div><span class="chart-period">COHORT VIEW</span></div>
+            <div class="chart-area"><canvas id="retention-chart" aria-label="Customer retention trend"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Revenue performance</h2><p>Sample monthly recurring revenue</p></div><span class="chart-period">USD</span></div>
+            <div class="chart-area"><canvas id="revenue-chart" aria-label="Monthly recurring revenue chart"></canvas></div>
+          </article>
+        </section>
+
+        <section class="chart-grid" aria-label="Plan and segment analysis">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Churn by subscription plan</h2><p>Share of accounts marked churned</p></div><button class="select-button" id="plan-filter" aria-label="Filter by plan">All plans <i data-lucide="chevron-down"></i></button></div>
+            <div class="chart-area short-chart"><canvas id="plan-chart" aria-label="Churn rate by subscription plan"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Customer segments</h2><p>Churn rate by industry</p></div><button class="icon-button quiet-button" aria-label="Chart options"><i data-lucide="ellipsis"></i></button></div>
+            <div class="chart-area short-chart"><canvas id="segment-chart" aria-label="Churn by customer segment"></canvas></div>
+          </article>
+        </section>
+
+        <section class="chart-grid" aria-label="Engagement and support">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Feature engagement</h2><p>Sample usage events by account outcome</p></div><span class="chart-period">EVENTS</span></div>
+            <div class="chart-area short-chart"><canvas id="feature-chart" aria-label="Feature usage comparison"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Support pulse</h2><p>Ticket volume and customer satisfaction</p></div><span class="chart-period">SAMPLE</span></div>
+            <div class="chart-area short-chart"><canvas id="support-chart" aria-label="Support ticket volume and satisfaction"></canvas></div>
+          </article>
+        </section>
+
+        <section class="section-block" id="insights">
+          <div class="section-heading"><div><div class="eyebrow">WHAT THE DATA SAYS</div><h2>Business insights</h2><p>Illustrative observations generated from sample data.</p></div><a href="#customers" class="text-link">View customers <i data-lucide="arrow-up-right"></i></a></div>
+          <div class="insight-grid" id="insight-grid"></div>
+        </section>
+
+        <section class="section-block customer-section" id="customers">
+          <div class="section-heading"><div><div class="eyebrow">CUSTOMER INTELLIGENCE</div><h2>Customer directory</h2><p>Search, filter, and export your customer cohort.</p></div><button class="button button-secondary" id="export-csv"><i data-lucide="file-down"></i> Export CSV</button></div>
+          <div class="table-toolbar">
+            <label class="table-search"><i data-lucide="search"></i><input id="customer-search" type="search" placeholder="Search by name, ID, or region…" aria-label="Search customer table"></label>
+            <label class="filter-select"><span class="sr-only">Customer status</span><select id="status-filter"><option value="">All statuses</option><option value="Active">Active</option><option value="Churned">Churned</option></select></label>
+            <label class="filter-select"><span class="sr-only">Subscription plan</span><select id="table-plan-filter"><option value="">All plans</option><option>Starter</option><option>Growth</option><option>Scale</option><option>Enterprise</option></select></label>
+            <span class="result-count" id="result-count"></span>
+          </div>
+          <div class="table-scroll">
+            <table class="customer-table">
+              <thead><tr><th><button data-sort="id" class="sort-button">Customer <i data-lucide="arrow-down-up"></i></button></th><th><button data-sort="plan" class="sort-button">Plan <i data-lucide="arrow-down-up"></i></button></th><th><button data-sort="region" class="sort-button">Region <i data-lucide="arrow-down-up"></i></button></th><th>Status</th><th><button data-sort="churn" class="sort-button">Churn status <i data-lucide="arrow-down-up"></i></button></th><th><button data-sort="date" class="sort-button">Signup date <i data-lucide="arrow-down-up"></i></button></th></tr></thead>
+              <tbody id="customer-rows"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden><span class="empty-icon"><i data-lucide="search-x"></i></span><strong>No customers found</strong><p>Try changing your search or filters.</p></div>
+          </div>
+          <div class="table-footer"><span id="pagination-label">Showing 0 of 0 customers</span><div class="pagination"><button class="icon-button" id="previous-page" aria-label="Previous page"><i data-lucide="chevron-left"></i></button><span id="page-label">1</span><button class="icon-button" id="next-page" aria-label="Next page"><i data-lucide="chevron-right"></i></button></div></div>
+        </section>
+
+        <footer class="footer"><span>© 2026 RetainIQ</span><span>Portfolio preview · Sample data, not business findings</span><a href="#overview">Back to top ↑</a></footer>
+      </div>
+    </main>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
