@@ -101,6 +101,21 @@ least-privilege account that can read the five required tables. `DB_USER`
 defaults to `root` for compatibility with the earlier project setup; prefer
 setting a restricted MySQL account explicitly.
 
+For Streamlit deployment, add the same settings to the app's secrets, for
+example:
+
+```toml
+DB_HOST = "your-mysql-server-hostname"
+DB_PORT = "3306"
+DB_NAME = "customer_churn_db"
+DB_USER = "your_mysql_user"
+DB_PASSWORD = "your_mysql_password"
+```
+
+Do not use `localhost` for a separately hosted database: it points to the
+Streamlit app's own environment. The MySQL server must accept connections from
+the deployed app.
+
 ## Install and run
 
 From the project root in PowerShell, use the same Python interpreter for package

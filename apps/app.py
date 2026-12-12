@@ -31,21 +31,27 @@ try:
 except Exception as error:
     st.error(f"RetainIQ couldn't load the dashboard: {error}")
     st.info(
-        "Check the MySQL service, database name, DB_USER and DB_PASSWORD in "
-        "the project .env file, and confirm the five ravenstack tables exist."
+        "For deployment, set DB_HOST, DB_PORT, DB_NAME, DB_USER and "
+        "DB_PASSWORD in Streamlit app secrets. DB_HOST must be the hostname "
+        "of a MySQL server reachable from Streamlit—not localhost. Confirm "
+        "the five ravenstack tables exist."
     )
     with st.expander("Connection and schema setup"):
         st.markdown(
             """
-            Set these environment variables in the project `.env` file:
+            Configure these values in Streamlit app secrets when deployed,
+            or in the project `.env` file for local development:
 
             ```text
-            DB_HOST=localhost
-            DB_PORT=3306
-            DB_NAME=customer_churn_db
-            DB_USER=your_mysql_user
-            DB_PASSWORD=your_mysql_password
+            DB_HOST = "your-mysql-server-hostname"
+            DB_PORT = "3306"
+            DB_NAME = "customer_churn_db"
+            DB_USER = "your_mysql_user"
+            DB_PASSWORD = "your_mysql_password"
             ```
+
+            `localhost` only works when MySQL runs in the same environment as
+            this app. The database must allow connections from the deployed app.
 
             Required tables: `ravenstack_accounts`, `ravenstack_subscriptions`,
             `ravenstack_churn_events`, `ravenstack_feature_usage`, and
