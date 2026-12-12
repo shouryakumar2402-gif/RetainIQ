@@ -28,16 +28,14 @@ def get_dashboard_tables():
 try:
     try:
         tables = get_dashboard_tables()
-    except Exception as database_error:
+    except Exception:
         tables = load_csv_tables(PROJECT_ROOT / "data")
-        st.warning(
-            "MySQL is unavailable, so RetainIQ is displaying the bundled CSV "
-            "dataset. Configure database secrets to load the live database."
+        st.caption(
+            "Showing bundled demo data. MySQL is not configured for this deployment."
         )
-        st.caption(f"Database fallback reason: {database_error}")
     render_dashboard(tables)
-except Exception as error:
-    st.error(f"RetainIQ couldn't load the dashboard: {error}")
+except Exception:
+    st.error("RetainIQ couldn't load the dashboard.")
     st.info(
         "For deployment, set DB_HOST, DB_PORT, DB_NAME, DB_USER and "
         "DB_PASSWORD in Streamlit app secrets. DB_HOST must be the hostname "
