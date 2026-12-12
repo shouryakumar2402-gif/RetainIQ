@@ -8,7 +8,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from database import get_database_engine
-from src.data_processing import load_tables
+from src.data_processing import load_csv_tables, load_tables
 from src.dashboard_ui import render_dashboard
 
 
@@ -26,7 +26,15 @@ def get_dashboard_tables():
 
 
 try:
-    tables = get_dashboard_tables()
+    try:
+        tables = get_dashboard_tables()
+    except Exception as database_error:
+        tables = load_csv_tables(PROJECT_ROOT / "data")
+        st.warning(
+            "MySQL is unavailable, so RetainIQ is displaying the bundled CSV "
+            "dataset. Configure database secrets to load the live database."
+        )
+        st.caption(f"Database fallback reason: {database_error}")
     render_dashboard(tables)
 except Exception as error:
     st.error(f"RetainIQ couldn't load the dashboard: {error}")

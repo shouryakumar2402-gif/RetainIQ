@@ -38,6 +38,26 @@ TABLE_NAMES = {
     "support_tickets": "ravenstack_support_tickets",
 }
 
+CSV_COLUMN_NAMES = {
+    "accounts": {
+        "Signup_Date": "signup_Date_clean",
+    },
+    "churn_events": {
+        "Churn_Date": "Churn_date_clean",
+    },
+    "feature_usage": {
+        "Usage_Date": "usage_date_new",
+    },
+    "subscriptions": {
+        "Start_Date": "Start_Date_New",
+        "End_Date": "End_Date_New",
+    },
+    "support_tickets": {
+        "Submitted_At": "Submitted_at_New",
+        "Closed_At_Date": "Closed_At_Date_new",
+    },
+}
+
 
 def _blank_strings_to_missing(series):
     if pd.api.types.is_object_dtype(series.dtype) or pd.api.types.is_string_dtype(
@@ -163,4 +183,24 @@ def load_tables(engine):
         alias: pd.read_sql_table(table_name, engine)
         for alias, table_name in TABLE_NAMES.items()
     }
+    return clean_tables(tables)
+
+
+def load_csv_tables(data_directory):
+    from pathlib import Path
+
+    data_directory = Path(data_directory)
+    tables = {}
+
+    for alias, table_name in TABLE_NAMES.items():
+        csv_path = data_directory / f"{table_name}.csv"
+        if not csv_path.is_file():
+            raise FileNotFoundError(
+                f"Bundled CSV data is missing: {csv_path.name}"
+            )
+
+        table = pd.read_csv(csv_path)
+        table = table.rename(columns=CSV_COLUMN_NAMES.get(alias, {}))
+        tables[alias] = table
+
     return clean_tables(tables)
